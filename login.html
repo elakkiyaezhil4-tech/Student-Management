@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+
+<div class="login-container">
+
+    <h1>Student Management Login</h1>
+
+    <!-- Existing error message இங்கே -->
+
+    <!-- Existing username மற்றும் password form இங்கே -->
+
+</div>
+
+</body>
+
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username:</label>
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        <label>Password:</label>
+        <div>
+    <input type="password" id="password"
+           name="password" required>
+
+    <button type="button"
+            onclick="togglePassword()">👁</button>
+</div>
+
+<script>
+function togglePassword() {
+    var password = document.getElementById("password");
+
+    if (password.type === "password") {
+        password.type = "text";
+    } else {
+        password.type = "password";
+    }
+}
+</script>
+        <br><br>
+
+        <button type="submit">Login</button>
+    </form>
+
+</body>
+</html>
