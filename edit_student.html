@@ -1,0 +1,63 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+
+    <h1>Edit Student Details</h1>
+
+    <form method="post" class="registration-form">
+        {% csrf_token %}
+
+        <label>Student Name:</label>
+        <input type="text" name="name" value="{{ student.name }}" required>
+
+        <br><br>
+
+        <label>Age:</label>
+        <input type="number" name="age" value="{{ student.age }}" required>
+
+        <br><br>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" value="{{ student.dob|date:'Y-m-d' }}">
+
+        <br><br>
+
+        <label>Gender:</label>
+
+        <input type="radio" name="gender" value="Male"
+        {% if student.gender == 'Male' %}checked{% endif %}>
+        Male
+
+        <input type="radio" name="gender" value="Female"
+        {% if student.gender == 'Female' %}checked{% endif %}>
+        Female
+
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ student.email }}" required>
+
+        <br><br>
+
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ student.phone }}" required>
+
+        <br><br>
+
+        <label>Course:</label>
+        <input type="text" name="course" value="{{ student.course }}" required>
+
+        <br><br>
+
+        <button type="submit">Update Student</button>
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    <div class="dashboard-container">
+
+    <h1>Student Details</h1>
+
+    <div class="dashboard-cards">
+
+        <div class="card total-card">
+            <h3>Total Students</h3>
+            <h2>{{ total_students }}</h2>
+        </div>
+
+        <div class="card male-card">
+            <h3>Male Students</h3>
+            <h2>{{ male_students }}</h2>
+        </div>
+
+        <div class="card female-card">
+            <h3>Female Students</h3>
+            <h2>{{ female_students }}</h2>
+        </div>
+
+        <div class="card course-card">
+            <h3>Total Courses</h3>
+            <h2>{{ total_courses }}</h2>
+        </div>
+
+    </div>
+
+    <a href="{% url 'register' %}" class="add-btn">
+        Add New Student
+    </a>
+
+    <a href="{% url 'export_students_excel' %}" class="add-btn">
+    Export to Excel
+</a>
+
+    <a href="{% url 'user_logout' %}" class="logout-btn">
+        Logout
+    </a>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color:green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="GET" class="search-form">
+        <input type="text" name="search"
+               placeholder="Search Student Name">
+        <button type="submit">Search</button>
+    </form>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Date of Birth</th>
+            <th>Gender</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.age }}</td>
+            <td>{{ student.dob|date:'d-m-Y'|default:'-' }}</td>
+            <td>{{ student.gender }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.phone }}</td>
+            <td>{{ student.course }}</td>
+
+            <td>
+                <a href="{% url 'edit_student' student.id %}"
+                   class="edit-btn">Edit</a>
+                |
+                <a href="{% url 'delete_student' student.id %}"
+                   class="delete-btn">Delete</a>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="8">No Students Found</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?page=1">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+    {% endif %}
+
+</div>
+
+
+    </div>
+</body>
+</html>

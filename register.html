@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Student Registration</title>
+        <link rel="stylesheet" href="{% static 'students/style.css' %}">
+    </head>
+<body>
+
+    <h1>Student Registration Form</h1>
+    {% if success %}
+    <h3>{{ success }}</h3>
+{% endif %}
+    <form method="post" class="registration-form">
+        {% csrf_token %}
+    <label>Student Name:</label>
+    <input type="text" name="name" required>
+
+    <br><br>
+
+    <label>Age:</label>
+    <input type="number" name="age" min="1" max="100" required>
+
+    <br><br>
+
+    <br><br>
+
+<label>Date of Birth:</label>
+<input type="date" name="dob">
+
+<br><br>
+
+    <label>Gender:</label>
+
+<input type="radio" name="gender" value="Male" required>
+Male
+
+<input type="radio" name="gender" value="Female">
+Female
+
+<br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" required>
+
+    <br><br>
+
+    <label>Phone:</label>
+    <input type="text" name="phone" required>
+
+    <br><br>
+
+    <label>Course:</label>
+    <input type="text" name="course" required>
+
+    <br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
